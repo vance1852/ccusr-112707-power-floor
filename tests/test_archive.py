@@ -11,7 +11,7 @@ class DeviceArchiveTest(unittest.TestCase):
     def test_envelopes_and_payload_widths(self):
         profile = load_profile()
         frames = list(read_frames())
-        self.assertEqual(len(frames), 21)
+        self.assertEqual(len(frames), 23)
         self.assertEqual(set(profile["wire_fields"]), {f["type"] for f in frames})
         self.assertEqual([f["arrival"] for f in frames], list(range(1, len(frames) + 1)))
         self.assertEqual([f["received"] for f in frames], sorted(f["received"] for f in frames))
@@ -34,15 +34,15 @@ class DeviceArchiveTest(unittest.TestCase):
         self.assertEqual([
             (frames[i]["source"], frames[i]["type"], frames[i]["args"][0]) for i in indices
         ], [('oven', 'command_seen', 'run-o'), ('mb', 'meter', 10), ('oven', 'state', 'running')])
-        indices = [10, 12, 14]
+        indices = [10, 12, 15]
         self.assertEqual([
             (frames[i]["source"], frames[i]["type"], frames[i]["args"][0]) for i in indices
-        ], [('ice', 'link', 'offline'), ('site', 'power', 'outage'), ('ice', 'state', 'protected')])
-        indices = [13, 14, 15, 20]
+        ], [('ice', 'link', 'offline'), ('electrician', 'control', 'bake'), ('ice', 'state', 'protected')])
+        indices = [13, 14, 15, 21]
         self.assertEqual([
             (frames[i]["source"], frames[i]["type"], frames[i]["args"][0]) for i in indices
-        ], [('site', 'power', 'restored'), ('ice', 'state', 'protected'), ('mc', 'meter', 5), ('shift', 'ask', 'cold')])
-        indices = [16, 17, 19]
+        ], [('site', 'power', 'outage'), ('site', 'power', 'restored'), ('ice', 'state', 'protected'), ('electrician', 'control', 'bake')])
+        indices = [16, 17, 20]
         self.assertEqual([
             (frames[i]["source"], frames[i]["type"], frames[i]["args"][0]) for i in indices
-        ], [('ice', 'command_seen', 'run-i'), ('mb', 'meter', 4), ('ice', 'state', 'running')])
+        ], [('mc', 'meter', 5), ('ice', 'command_seen', 'run-i'), ('ice', 'state', 'running')])
