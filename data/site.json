@@ -1,0 +1,129 @@
+{
+  "topology": {
+    "feeders": {
+      "entry": {
+        "A": 36,
+        "B": 36,
+        "total": 62
+      },
+      "bake": {
+        "A": 18,
+        "B": 16,
+        "total": 26
+      },
+      "cold": {
+        "A": 21,
+        "B": 20,
+        "total": 32
+      }
+    },
+    "parent": {
+      "bake": "entry",
+      "cold": "entry"
+    }
+  },
+  "meters": {
+    "main": {
+      "scope": "entry",
+      "valid_s": 8
+    },
+    "mb": {
+      "scope": "bake",
+      "valid_s": 8
+    },
+    "mc": {
+      "scope": "cold",
+      "valid_s": 8
+    }
+  },
+  "device_specs": {
+    "oven": {
+      "feeder": "bake",
+      "surge": [
+        13,
+        0
+      ],
+      "stable": [
+        8,
+        0
+      ],
+      "surge_s": 4,
+      "protected_s": 0,
+      "interruptible": false
+    },
+    "ice": {
+      "feeder": "cold",
+      "surge": [
+        12,
+        0
+      ],
+      "stable": [
+        5,
+        0
+      ],
+      "surge_s": 6,
+      "protected_s": 24,
+      "interruptible": true
+    },
+    "rinse": {
+      "feeder": "bake",
+      "surge": [
+        3,
+        9
+      ],
+      "stable": [
+        2,
+        4
+      ],
+      "surge_s": 3,
+      "protected_s": 0,
+      "interruptible": false
+    },
+    "pump": {
+      "feeder": "cold",
+      "surge": [
+        10,
+        0
+      ],
+      "stable": [
+        4,
+        0
+      ],
+      "surge_s": 3,
+      "protected_s": 0,
+      "interruptible": true
+    }
+  },
+  "policy": {
+    "critical_first": [
+      "rinse",
+      "oven",
+      "ice",
+      "pump"
+    ],
+    "unmetered_upper": {
+      "bake": [
+        9,
+        6
+      ],
+      "cold": [
+        8,
+        5
+      ],
+      "entry_direct": [
+        2,
+        6
+      ]
+    }
+  },
+  "wire_fields": {
+    "meter": "A B 已计入设备",
+    "request": "请求号 设备 最早秒 截止秒",
+    "command_seen": "请求号 动作",
+    "state": "设备态 请求号",
+    "link": "连接态",
+    "power": "现场供电态",
+    "cancel": "请求号",
+    "ask": "设备或馈线"
+  }
+}
